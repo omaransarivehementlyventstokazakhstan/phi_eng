@@ -2,12 +2,12 @@
 name = "phieng-dynamics"
 version.workspace = true
 edition.workspace = true
+rust-version.workspace = true
 license.workspace = true
 authors.workspace = true
 repository.workspace = true
 description = "Rigid body dynamics and constraint solver"
 documentation = "https://docs.rs/phieng-dynamics"
-homepage = "https://github.com/omaransarivehementlyventstokazakhstan/phi_eng"
 keywords = ["physics", "dynamics", "game-development"]
 categories = ["physics", "game-development"]
 

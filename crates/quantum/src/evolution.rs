@@ -225,8 +225,13 @@ pub fn split_operator(
     }
 
     // The potential half-step.
-    for i in 0..n {
-        state.amplitudes_mut()[i] = state.amplitudes()[i] * scratch.potential_phase[i];
+    for (a, phase) in state
+        .amplitudes_mut()
+        .iter_mut()
+        .zip(scratch.potential_phase.iter())
+        .take(n)
+    {
+        *a = *a * *phase;
     }
     // The kinetic half-step: into the momentum basis and back.
     if !fft::transform(state.amplitudes(), false, &mut scratch.workspace[..n]) {
@@ -235,12 +240,9 @@ pub fn split_operator(
     for j in 0..n {
         scratch.workspace[j] = scratch.workspace[j] * scratch.kinetic_phase[j];
     }
-    if !fft::transform(
+    fft::transform(
         &scratch.workspace[..n],
         true,
         &mut state.amplitudes_mut()[..n],
-    ) {
-        return false;
-    }
-    true
+    )
 }

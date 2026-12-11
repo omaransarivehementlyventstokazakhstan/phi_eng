@@ -31,7 +31,7 @@ cmake --version          # 3.25+
 ## 1. Clone the repository
 
 ```bash
-git clone https://github.com/omaransarivehementlyventstokazakhstan/phi_eng.git
+git clone https://github.com/MuhammadOmarAnsari/phi_eng.git
 cd phieng
 ```
 
@@ -238,7 +238,7 @@ All jobs must pass before merge.
 
 ### Prerequisites
 - `NUGET_API_KEY` secret configured in GitHub repository settings
-- Write access to `omaransarivehementlyventstokazakhstan/phi_eng`
+- Write access to `MuhammadOmarAnsari/phi_eng`
 
 ### Steps
 
@@ -303,7 +303,7 @@ phieng/
 ├── API_STABILITY.md
 ├── LIMITATIONS.md
 ├── SECURITY.md
-├── UNLICENSE
+├── LICENSE
 └── README.md
 ```
 
@@ -311,7 +311,7 @@ phieng/
 
 ## 11. License
 
-This project is released under **The Unlicense** (public domain dedication). See `UNLICENSE` for full text.
+This project is released under the **MIT License**. See `LICENSE` for full text.
 
 ---
 

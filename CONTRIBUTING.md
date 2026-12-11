@@ -38,6 +38,11 @@ Additional gates CI runs: `rust-soak` (`cargo test --workspace --release`),
 `readme-smoke`. See `.github/workflows/ci.yml` and
 `RELEASE_CHECKLIST.md` §1 for the full list.
 
+CI pins the non-MSRV toolchain to **Rust 1.100.1** so a new stable
+release cannot silently change the Clippy lint set under a green build.
+Bump the pin deliberately, then run the hygiene gate with that toolchain;
+the `msrv` job stays on 1.78.
+
 ## Code style
 
 - Rust: `cargo fmt` is the arbiter; `clippy -D warnings` must stay

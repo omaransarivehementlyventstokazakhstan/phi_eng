@@ -84,6 +84,6 @@ plus a line in this section.
 - [ ] After publish: bump workspace + props versions to next `-dev`?
       (Current policy: version files always hold the *next* release
       number; see `API_STABILITY.md`.)
-- [ ] Rename the GitHub repository itself if not yet done
-      (`github.com/omaransarivehementlyventstokazakhstan/phi_eng`);
-      code URLs already point at the new name.
+- [ ] Confirm the repository URL in `Cargo.toml`, `Directory.Build.props`
+      and the docs points at the live repository
+      (`github.com/MuhammadOmarAnsari/phi_eng`).

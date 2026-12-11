@@ -544,8 +544,8 @@ pub fn debug_verify_disjoint(islands: &[Island], n_bodies: usize) {
 #[cfg(debug_assertions)]
 pub fn debug_verify_disjoint_scratch(scratch: &IslandScratch, n_bodies: usize) {
     let mut seen = vec![false; n_bodies];
-    for isl in 0..scratch.island_count {
-        for &b in &scratch.island_bodies[isl] {
+    for island in scratch.island_bodies.iter().take(scratch.island_count) {
+        for &b in island {
             assert!(b < n_bodies, "island body out of range");
             assert!(!seen[b], "body {b} in two islands (parallel UB)");
             seen[b] = true;

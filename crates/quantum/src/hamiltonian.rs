@@ -121,13 +121,13 @@ impl Hamiltonian1D {
         match self.boundary {
             Boundary1D::Dirichlet => {
                 // The unknowns are the interior points 1..n-2.
-                for i in 1..(self.grid.n() - 1) {
-                    d.push(2.0 * c + self.potential[i]);
+                for &v in &self.potential[1..self.grid.n() - 1] {
+                    d.push(2.0 * c + v);
                 }
             }
             Boundary1D::Periodic => {
-                for i in 0..n {
-                    d.push(2.0 * c + self.potential[i]);
+                for &v in self.potential.iter().take(n) {
+                    d.push(2.0 * c + v);
                 }
             }
         }

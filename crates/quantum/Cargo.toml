@@ -2,12 +2,12 @@
 name = "phieng-quantum"
 version.workspace = true
 edition.workspace = true
+rust-version.workspace = true
 license.workspace = true
 authors.workspace = true
 repository.workspace = true
 description = "Quantum mechanics for physics engine"
 documentation = "https://docs.rs/phieng-quantum"
-homepage = "https://github.com/omaransarivehementlyventstokazakhstan/phi_eng"
 keywords = ["physics", "quantum", "game-development"]
 categories = ["physics", "game-development"]
 

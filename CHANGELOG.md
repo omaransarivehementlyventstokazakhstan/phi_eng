@@ -7,6 +7,11 @@ This project follows [Semantic Versioning](https://semver.org/) and
 
 ## [Unreleased]
 
+### Changed
+- **Relicensed under the MIT License.** The repository now ships the
+  standard MIT text in `LICENSE`; the Cargo workspace and the NuGet
+  package metadata carry the `MIT` SPDX expression.
+
 ### Fixed
 - **3D box-box contact manifold: bowtie incident quad fixed.**
   The incident face vertices were staged in an order that produced a

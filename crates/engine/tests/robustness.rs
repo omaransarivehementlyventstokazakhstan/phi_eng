@@ -454,9 +454,9 @@ fn s20_impulse_through_sleeping_stack() {
         for _ in 0..60 {
             world.step(DT);
         }
-        for id in 1..=3 {
-            world.bodies[id].velocity = Vec2::ZERO;
-            world.bodies[id].angular_velocity = 0.0;
+        for body in &mut world.bodies[1..=3] {
+            body.velocity = Vec2::ZERO;
+            body.angular_velocity = 0.0;
         }
         world.step(DT);
         world.bodies[1].apply_impulse(Vec2::new(3.0, 0.0), Vec2::new(0.0, 0.0));

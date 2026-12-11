@@ -887,3 +887,7 @@ chase-dominated stalls — not on speculation.
   Each prints a `THERMAL/NUCLEAR/FUZZ/TIER ...` readings line; all
   readings are in `absolute_stress_tests.md`. Names deliberately avoid
   the parity-ID pattern, so no C# mirrors are required.
+
+## License
+
+PhiEng is released under the **MIT License**. See [`LICENSE`](LICENSE).

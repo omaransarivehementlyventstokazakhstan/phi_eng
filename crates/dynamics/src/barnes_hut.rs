@@ -107,8 +107,8 @@ fn subdivide_quad(nodes: &mut Vec<QuadNode>, node_idx: usize, spare: &mut Vec<Ve
     }
     // Pushed in order 0..4, so arena indices are contiguous.
     let base = nodes.len() - 4;
-    for c in 0..4 {
-        nodes[node_idx].children[c] = Some(base + c);
+    for (c, child) in nodes[node_idx].children.iter_mut().enumerate() {
+        *child = Some(base + c);
     }
 }
 
@@ -260,8 +260,8 @@ fn walk_quad(
         return;
     }
     let routed = route_quad(node, qpos);
-    for c in 0..4 {
-        let Some(child) = node.children[c] else {
+    for (c, &child) in node.children.iter().enumerate() {
+        let Some(child) = child else {
             continue;
         };
         if c == routed {
@@ -467,8 +467,8 @@ fn subdivide_oct(nodes: &mut Vec<OctNode>, node_idx: usize, spare: &mut Vec<Vec<
         });
     }
     let base = nodes.len() - 8;
-    for c in 0..8 {
-        nodes[node_idx].children[c] = Some(base + c);
+    for (c, child) in nodes[node_idx].children.iter_mut().enumerate() {
+        *child = Some(base + c);
     }
 }
 
@@ -610,8 +610,8 @@ fn walk_oct(
         return;
     }
     let routed = route_oct(node, qpos);
-    for c in 0..8 {
-        let Some(child) = node.children[c] else {
+    for (c, &child) in node.children.iter().enumerate() {
+        let Some(child) = child else {
             continue;
         };
         if c == routed {
